@@ -6,7 +6,7 @@ import careerCases from "./careerCases";
 
 // 30초 스캔용 핵심 요약 (경력기술서 전용). 본문 케이스의 확정 문구만 사용. 측정 조건은 해당 사례의 resultNote에서 표기.
 const HEADLINE = [
-  { label: "담당 범위", text: "금융기관에서 운영 중인 신제품의 자산관리 영역 풀스택 전담, 데이터 구조 설계와 Spring Boot API 중심" },
+  { label: "담당 범위", text: "금융기관에서 운영 중인 신제품의 자산관리 영역 풀스택 전담(개발 5명 중 단독), 데이터 구조 설계와 Spring Boot API 중심" },
   { label: "성능 개선", text: "원장 이관 2,000행 190.2초 → 41.5초, 입고 승인 300건 140.6초 → 40.2초 단축" },
   { label: "공통 기능", text: "Polestar 10의 공통 화면 컴포넌트와 권한 기반 통합검색 개발" },
   { label: "구축 경험", text: "공공·민간 고객사 5곳의 요구사항 협의부터 개발·현장 적용·운영 인계까지 전담" },
@@ -90,6 +90,7 @@ function ProjectBlock({ project }) {
       <p className="rs-overview">{detail.overview}</p>
       <dl className="rs-project-meta">
         <div><dt>담당 범위</dt><dd><ul className="rs-role-list">{detail.role.map(role => <li key={role}>{role}</li>)}</ul></dd></div>
+        {project.team && <div><dt>참여 인원</dt><dd>{project.team}</dd></div>}
         <div className="rs-tech"><dt>사용 기술</dt><dd>{detail.tech}</dd></div>
       </dl>
       {cases.map((item, index) => <CaseBlock key={item.title} item={item} index={index} />)}
