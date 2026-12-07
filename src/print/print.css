@@ -8,94 +8,134 @@ a:focus-visible, button:focus-visible { outline: 2px solid #425dd3; outline-offs
 .rs-page { max-width: 210mm; min-height: 297mm; margin: 28px auto; padding: 36px 48px 48px; background: white; }
 .rs-toolbar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 24px; font-size: 12px; color: #676c77; }
 .rs-toolbar button { border: 1px solid #d9dde4; border-radius: 5px; background: white; padding: 8px 14px; color: #20242c; font: inherit; cursor: pointer; }
-.rs-header { padding-bottom: 12px; }
 .rs-eyebrow { color: #385d87; font-size: 10pt; font-weight: 600; }
-.rs-header h1 { font-size: 27pt; line-height: 1.3; letter-spacing: -.04em; }
-.rs-header h1 span { display: inline-block; margin-left: 16px; font-size: 13pt; font-weight: 500; letter-spacing: -.02em; }
-.rs-intro { margin-top: 12px; color: #444b57; }
-.rs-intro p + p { margin-top: 10px; }
 .rs-contact { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-size: 9pt; color: #676c77; }
-.rs-section { margin-top: 36px; }
-.rs-section-title { display: flex; align-items: center; gap: 10px; font-size: 12pt; font-weight: 650; color: #20242c; line-height: 1.4; margin-bottom: 22px; letter-spacing: -.02em; break-after: avoid; }
-.rs-section-title::before { content: ""; width: 3px; height: 16px; flex-shrink: 0; background: #385d87; border-radius: 2px; }
-.rs-section-body { padding-left: 20px; }
-.rs-company { padding: 0; }
-.rs-company + .rs-company { margin-top: 36px; }
-.rs-company-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid #d9dde4; break-after: avoid; }
-.rs-company-head h3 { font-size: 14pt; color: #20242c; }
-.rs-company-head p { margin-top: 3px; color: #676c77; font-size: 10pt; }
-.rs-period { color: #676c77; font-size: 9pt; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.rs-project { padding: 26px 0; }
-.rs-project + .rs-project { margin-top: 12px; border-top: 1px solid #e6e8ec; }
-.rs-project-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; break-after: avoid; }
-.rs-project-head h4 { font-size: 12pt; font-weight: 650; letter-spacing: -.02em; }
-.rs-overview { margin-top: 8px; color: #2b313b; break-after: avoid; }
-.rs-project-meta { margin-top: 14px; }
-.rs-project-meta > div, .rs-skill-list > div { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 12px; }
-dt { color: #676c77; font-size: 9pt; font-weight: 500; padding-top: 2px; }
-dd { color: #2b313b; min-width: 0; }
-dd strong, .rs-results strong { font-weight: 700; color: #20242c; }
-.rs-results-title { margin-top: 16px; margin-bottom: 6px; font-size: 10pt; font-weight: 650; break-after: avoid; }
-.rs-results { padding-left: 0; list-style: none; }
-.rs-results li { margin-top: 9px; break-inside: avoid; }
-.rs-tech dd { color: #676c77; font-size: 9pt; }
-.rs-project-meta > div + div { margin-top: 10px; }
-.rs-role-list { list-style: none; }
-.rs-role-list li + li { margin-top: 3px; }
-.rs-case { margin-top: 24px; }
-.rs-case + .rs-case { border-top: 1px solid #eceef1; padding-top: 20px; }
-.rs-case-title { display: flex; align-items: baseline; gap: 10px; font-size: 11pt; font-weight: 650; line-height: 1.6; break-after: avoid; }
-.rs-case-title span { flex-shrink: 0; width: 20px; font-size: 9pt; font-weight: 600; color: #385d87; font-variant-numeric: tabular-nums; }
-.rs-case-detail { margin-top: 10px; padding-left: 20px; }
-.rs-case-detail > div { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; margin-top: 10px; }
-.rs-case-detail .rs-results li:first-child { margin-top: 0; }
-.rs-outcome-label { color: #385d87; font-weight: 600; }
-.rs-skill-list > div { padding: 9px 0; grid-template-columns: 82px minmax(0, 1fr); }
-.rs-certifications { list-style: none; }
-.rs-certifications li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; }
-.rs-certifications strong { font-weight: 500; }
-.rs-certifications span { color: #676c77; font-size: 9pt; }
+/* 숫자에 tabular-nums 를 쓰지 않는다: 대체 글리프가 PDF 텍스트 추출에서 특수문자로 나올 수 있음 */
+.rs-period { color: #676c77; font-size: 9pt; white-space: nowrap; }
+.rs-nowrap { white-space: nowrap; }
+strong { font-weight: 700; color: #20242c; }
+
+/* ── 쪽(Sheet): 화면에서는 점선으로 구분, 인쇄에서는 A4 한 장. 쪽 번호는 아래 가운데 ── */
+.rs-sheet { position: relative; }
+.rs-sheet + .rs-sheet { margin-top: 40px; padding-top: 32px; border-top: 1px dashed #c9ced6; }
+.rs-sheet-no { margin-top: 28px; text-align: center; font-size: 8pt; color: #9aa0ab; }
+
+/* ── 공통: 블록 제목 + 표 (1쪽과 2쪽~ 모두 이 구성) ── */
+.rs-block { margin-top: 14px; break-inside: avoid; }
+.rs-block-title { font-size: 10.5pt; font-weight: 700; padding-bottom: 3px; border-bottom: 1.5px solid #30363f; margin-bottom: 7px; letter-spacing: -.01em; }
+.rs-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 1.45; }
+.rs-table th { text-align: left; font-weight: 600; color: #444b57; background: #f4f6f9; padding: 4px 8px; border-bottom: 1px solid #d9dde4; }
+.rs-table td { padding: 5px 8px; border-bottom: 1px solid #eceef1; vertical-align: top; }
+.rs-table b { font-weight: 600; color: #20242c; }
+.rs-table small { display: block; color: #676c77; font-size: 8pt; }
+
+/* ── 1쪽: 표 중심 한 장 요약 ── */
+.rs-cover { font-size: 9pt; line-height: 1.5; }
+.rs-top { display: flex; gap: 20px; align-items: flex-start; }
+.rs-photo { width: 25mm; height: 35mm; object-fit: cover; border-radius: 4px; flex-shrink: 0; background: #eceef1; }
+.rs-top-text { min-width: 0; }
+.rs-top-text h1 { font-size: 24pt; line-height: 1.25; letter-spacing: -.04em; }
+.rs-top-text h1 span { display: block; margin: 2px 0 0; font-size: 11pt; font-weight: 500; letter-spacing: -.02em; color: #444b57; }
+.rs-top-text .rs-contact { margin-top: 10px; }
+/* 경력 표: 회사·기간·직급은 내용 너비만큼만 쓰고(줄바꿈 금지), 남는 폭은 모두 담당 열에 */
+.rs-table-career th:not(:last-child), .rs-table-career td:not(:last-child) { width: 1%; white-space: nowrap; }
+.rs-table-projects th:nth-child(1) { width: 30%; }
+.rs-table-projects th:nth-child(2) { width: 45%; }
+.rs-table-projects th:nth-child(3) { width: 25%; }
+.rs-skill-line { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 8px; padding: 2px 0; }
+.rs-skill-line b { white-space: nowrap; }
+.rs-skill-line b { font-weight: 600; }
+.rs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.rs-plain { list-style: none; }
+.rs-plain li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid #eceef1; }
+.rs-plain b { font-weight: 500; }
+.rs-plain span { color: #676c77; font-size: 8pt; white-space: nowrap; }
+/* 1쪽 핵심 역량: 굵은 제목 한 줄 + 그 아래 근거·사례 참조 한 줄 */
+.rs-strengths { list-style: none; }
+.rs-strengths li { padding: 3px 0; }
+.rs-strengths li + li { border-top: 1px solid #eceef1; }
+.rs-strengths li b { display: block; color: #20242c; }
+
+/* ── 2쪽~: 프로젝트마다 한 쪽. 눈썹 줄 → 프로젝트명(블록 제목) → 개요 표 → 문제 해결 사례 표 ── */
+.rs-project { font-size: 9.5pt; line-height: 1.5; }
+/* 같은 쪽에 이어 붙인 프로젝트(samePage) 사이 간격 */
+.rs-project + .rs-project { margin-top: 32px; }
+.rs-project-eyebrow { font-size: 9pt; margin-bottom: 4px; }
+.rs-project-title { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 13pt; letter-spacing: -.02em; }
+.rs-project-title .rs-period { font-weight: 500; }
+.rs-cases { margin-top: 18px; break-inside: auto; }
+/* 키-값 표: 왼쪽 라벨 열이 회색 th. 사례 표는 맨 위에 회색 제목 행 */
+.rs-kv { font-size: 9.5pt; line-height: 1.5; }
+.rs-kv th[scope="row"] { width: 84px; white-space: nowrap; vertical-align: top; border-bottom: 1px solid #e3e6eb; padding: 6px 10px; }
+.rs-kv td { padding: 6px 10px; color: #2b313b; }
+.rs-kv thead th { padding: 6px 10px; color: #20242c; font-weight: 700; font-size: 10pt; border-bottom: 1px solid #d9dde4; }
+.rs-kv-case + .rs-kv-case { margin-top: 10px; }
+.rs-kv-case { break-inside: avoid; }
+.rs-case-no { display: inline-block; min-width: 20px; margin-right: 6px; color: #385d87; font-size: 90%; }
+.rs-outcome th { color: #385d87; }
+.rs-kv-project td { color: #20242c; }
+.rs-kv-project tr:last-child td { color: #676c77; font-size: 95%; }
+/* 표 칸 안의 여러 줄 항목: 작은 점 목록 */
+.rs-lines { list-style: none; }
+.rs-lines li { position: relative; padding-left: 11px; }
+.rs-lines li + li { margin-top: 3px; }
+.rs-lines li::before { content: ""; position: absolute; left: 0; top: .66em; width: 4px; height: 4px; border-radius: 50%; background: #9aa0ab; }
+.rs-result-note { margin-top: 4px; font-size: 90%; color: #676c77; }
+
 @media screen and (max-width: 640px) {
-  .rs-section-body { padding-left: 12px; }
   .rs-page { margin: 0; padding: 24px 20px 40px; }
-  .rs-header h1 span { display: block; margin: 8px 0 0; }
-  .rs-project-head, .rs-company-head { flex-direction: column; gap: 4px; }
-  .rs-certifications li { flex-direction: column; gap: 2px; }
-  .rs-project-meta > div { grid-template-columns: 58px minmax(0, 1fr); gap: 8px; }
-  .rs-case-detail { padding-left: 0; }
-  .rs-case-detail > div { display: block; }
-  .rs-case-detail dt { margin-bottom: 4px; }
+  .rs-cols { grid-template-columns: 1fr; }
+  .rs-top { flex-direction: column; }
+  .rs-project-title { flex-direction: column; gap: 2px; }
+  .rs-kv th[scope="row"] { width: 60px; padding: 6px 8px; }
+  .rs-kv td { padding: 6px 8px; }
 }
-@page { size: A4; margin: 16mm; }
+
+@page { size: A4; margin: 12mm 14mm; }
 @media print {
   :root { background: white; }
-  body { font-size: 10pt; line-height: 1.6; }
+  body { font-size: 9.5pt; line-height: 1.5; }
   .no-print { display: none !important; }
   .rs-page { max-width: none; min-height: 0; margin: 0; padding: 0; }
-  .rs-section { margin-top: 24px; padding: 0; border: none; border-radius: 0; }
-  .rs-project { padding: 16px 0; }
-  .rs-company { padding: 0; border: none; border-radius: 0; }
-  .rs-toolbar { padding-bottom: 12px; }
-  .rs-project-meta { break-inside: avoid; }
-  .rs-case-detail > div { break-inside: avoid; }
-  .rs-case { margin-top: 18px; }
-  .rs-project-head + .rs-overview { break-after: avoid; }
-  .rs-company-head { break-after: avoid; }
-  .rs-certifications li, .rs-skill-list > div { break-inside: avoid; }
+  .rs-toolbar { padding-bottom: 4px; font-size: 9pt; }
+  /* 쪽: 본문 가용 높이 273mm(297 − 12×2) 보다 조금 작게 잡아 쪽 번호를 아래에 고정. 내용이 이보다 길면 다음 쪽으로 밀리니 PDF로 쪽 수 확인 */
+  .rs-sheet { min-height: 270mm; break-after: page; }
+  .rs-sheet + .rs-sheet { margin-top: 0; padding-top: 0; border-top: none; } /* 화면용 점선 구분 해제 */
+  .rs-sheet:last-child { break-after: auto; }
+  .rs-sheet-no { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; }
+  .rs-block { margin-top: 7px; }
+  .rs-block-title { font-size: 10pt; margin-bottom: 4px; padding-bottom: 2px; }
+  .rs-table { font-size: 7.8pt; line-height: 1.35; }
+  .rs-table th { padding: 2px 6px; }
+  .rs-table td { padding: 2px 6px; }
+  .rs-table small { font-size: 7.4pt; }
+  /* 1쪽: 한 장에 맞추되 2쪽~ 본문(9.2pt)과 비슷한 크기로 */
+  .rs-cover { font-size: 9.2pt; line-height: 1.5; }
+  .rs-cover .rs-block { margin-top: 14px; }
+  .rs-cover .rs-block-title { font-size: 10.5pt; margin-bottom: 6px; padding-bottom: 3px; }
+  .rs-cover .rs-table { font-size: 8.8pt; line-height: 1.45; }
+  .rs-cover .rs-table th, .rs-cover .rs-table td { padding: 4px 8px; }
+  .rs-cover .rs-table small { font-size: 8.2pt; }
+  .rs-strengths li { padding: 4px 0; }
+  .rs-photo { width: 22mm; height: 30mm; }
+  .rs-top { gap: 16px; }
+  .rs-top-text h1 { font-size: 20pt; }
+  .rs-top-text h1 span { font-size: 10pt; }
+  .rs-top-text .rs-contact { margin-top: 6px; }
+  .rs-skill-line { padding: 1px 0; grid-template-columns: 112px minmax(0, 1fr); }
+  .rs-plain li { padding: 2px 0; }
+  .rs-plain span { font-size: 8.2pt; }
+  .rs-cols { gap: 20px; }
+  /* 2쪽~ (쪽 나눔은 .rs-sheet 가 담당). 같은 쪽에 이어 붙인 프로젝트는 중간에서 끊기지 않게 */
+  .rs-project { font-size: 9.2pt; line-height: 1.5; }
+  .rs-project + .rs-project { break-inside: avoid; margin-top: 26px; }
+  .rs-project-eyebrow { font-size: 8.4pt; margin-bottom: 2px; }
+  .rs-project-title { font-size: 12pt; margin-bottom: 6px; }
+  .rs-cases { margin-top: 12px; }
+  .rs-kv { font-size: 9.2pt; line-height: 1.5; }
+  .rs-kv th[scope="row"] { width: 70px; padding: 5px 9px; }
+  .rs-kv td { padding: 5px 9px; }
+  .rs-kv thead th { padding: 5px 9px; font-size: 9.6pt; }
+  .rs-kv-case + .rs-kv-case { margin-top: 9px; }
+  .rs-lines li + li { margin-top: 3px; }
 }
-
-/* 이름·직무 오른쪽에 연락 링크 배치 */
-.rs-identity { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; }
-.rs-identity .rs-contact { margin-top: 0; gap: 6px 12px; }
-@media screen and (max-width: 640px) {
-  .rs-identity { flex-direction: column; align-items: flex-start; }
-}
-
-.rs-result-note { margin-top: 6px; font-size: 8.5pt; color: #676c77; }
-
-/* 헤더 핵심 요약 — 30초 스캔용 */
-.rs-headline { margin-top: 16px; padding: 14px 18px; background: #f4f6f9; border-radius: 8px; list-style: none; break-inside: avoid; }
-.rs-headline li { position: relative; padding-left: 14px; color: #30363f; }
-.rs-headline li strong { font-weight: 650; color: #385d87; margin-right: 8px; }
-.rs-headline li + li { margin-top: 5px; }
-.rs-headline li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: #385d87; }

@@ -45,12 +45,6 @@ function CompanyTimeline({ company, projects }) {
                 display: "block", fontSize: "0.84rem", color: "var(--color-text-soft)",
                 marginTop: "3px", lineHeight: 1.6,
               }}>{p.role}</span>
-              {p.team && (
-                <span style={{
-                  display: "block", fontSize: "0.8rem", color: "var(--color-muted)",
-                  marginTop: "3px", lineHeight: 1.6,
-                }}>{p.team}</span>
-              )}
             </div>
             <span style={{
               fontFamily: "var(--font-mono)", fontSize: "0.72rem",

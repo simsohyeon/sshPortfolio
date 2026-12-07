@@ -9,6 +9,7 @@ on:
     paths:
       - "api/**"
       - "src/data/resume.js"
+      - "src/print/careerCases.js"
       - ".github/workflows/deploy-worker.yml"
   workflow_dispatch:
 
