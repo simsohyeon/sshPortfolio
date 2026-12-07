@@ -91,15 +91,6 @@ export default function Experience() {
               <CompanyTimeline company={g.company} projects={g.projects} />
             </FadeIn>
           ))}
-          <FadeIn>
-            <a
-              href={`${import.meta.env.BASE_URL}resume.html`}
-              target="_blank" rel="noopener noreferrer"
-              className="btn btn-secondary"
-            >
-              실무 프로젝트 상세 보기 ↗
-            </a>
-          </FadeIn>
         </div>
       </div>
     </section>
