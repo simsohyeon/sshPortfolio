@@ -24,7 +24,7 @@ const STRENGTHS = [
 ];
 
 // 1쪽 주요 기술 표기 순서 (resume.skills 의 카테고리명)
-const SKILL_ORDER = ["Backend", "Frontend·Desktop", "Database", "프로젝트 환경", "AI 개발 도구"];
+const SKILL_ORDER = ["Backend", "Database", "Frontend·Desktop", "프로젝트 환경", "AI 개발 도구"];
 
 // 프로젝트별 경력기술서 전용 문구.
 // brief/roleShort/teamShort 는 1쪽 프로젝트 표(teamShort 는 "개발 N명" 꼴로 통일), overview/role/tech 는 상세 페이지.

@@ -7,7 +7,7 @@ export default function PersonalProjects() {
   if (projects.length === 0) return null;
 
   return (
-    <section id="projects" className="section" style={{ background: "var(--color-bg-alt)" }}>
+    <section id="projects" className="section" style={{ background: "var(--color-bg)" }}>
       <div className="container">
         <FadeIn>
           <p className="eyebrow">Projects</p>

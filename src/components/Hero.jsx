@@ -14,6 +14,11 @@ export default function Hero() {
   };
   const current = resume.career[0];
   const currentLine = [current.company, current.position, current.period].filter(Boolean).join(" · ");
+  // 주 버튼: 실무 경력 섹션으로 스크롤 (해시 이동 대신 부드럽게)
+  const goExperience = e => {
+    const el = document.getElementById("experience");
+    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  };
 
   return (
     <section id="hero" style={{
@@ -39,37 +44,45 @@ export default function Hero() {
           </h1>
 
 
+          {/* 무엇을 잘하는 개발자인지 - 두 문장 */}
           <p style={{
             fontFamily: "var(--font-sans)",
-            fontSize: "0.88rem",
+            fontSize: "1.02rem",
+            fontWeight: 400,
+            color: "var(--color-text-soft)",
+            marginTop: "16px",
+            lineHeight: 1.75,
+            maxWidth: "34em",
+          }}>
+            {resume.heroIntro}
+          </p>
+
+          <p style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: "0.86rem",
             fontWeight: 500,
             color: "var(--color-muted)",
-            marginTop: "10px",
+            marginTop: "12px",
             lineHeight: 1.6,
           }}>
             {currentLine}
           </p>
 
-          <div className="cta-group" style={{ marginTop: "28px" }}>
-            <a href={emailUrl} onClick={copyEmail} className="btn btn-primary">
-              {copied ? "주소 복사됨 ✓" : "이메일로 연락하기"}
-            </a>
-            <a href={resume.contact.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-              GitHub ↗
+          {/* 주 버튼은 실무 프로젝트, 보조는 경력기술서. 연락처·GitHub 는 아래 작은 링크로 */}
+          <div className="cta-group" style={{ marginTop: "26px" }}>
+            <a href="#experience" onClick={goExperience} className="btn btn-primary">
+              실무 프로젝트 보기
             </a>
             <a href={`${import.meta.env.BASE_URL}resume.html`} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
               경력기술서 ↗
             </a>
           </div>
 
-          <p className="no-print" style={{
-            fontFamily: "var(--font-sans)",
-            fontSize: "0.82rem",
-            fontWeight: 500,
-            color: "var(--color-muted)",
-            marginTop: "12px",
-          }}>
-            {resume.contact.email}
+          <p className="hero-links no-print">
+            <a href={emailUrl} onClick={copyEmail} title="클릭하면 주소가 복사됩니다">
+              {copied ? "주소 복사됨 ✓" : resume.contact.email}
+            </a>
+            <a href={resume.contact.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </p>
 
           {/* 인쇄/PDF 저장 시에만 노출되는 연락처 영역 */}

@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 const BASE = import.meta.env.BASE_URL;
 // 포트폴리오는 선별본 - 카드당 성과 2개까지만. 전문은 별도 경력기술서(resume.html)에
 const VISIBLE_HIGHLIGHTS = 2;
@@ -36,19 +38,43 @@ function Bullets({ items, marginTop = "12px" }) {
   );
 }
 
+// 화면 이미지 원본 보기 - 배경 클릭·닫기 버튼·Esc 로 닫힘
+function Lightbox({ image, onClose }) {
+  useEffect(() => {
+    const onKey = e => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [onClose]);
+  return (
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label={image.alt} onClick={onClose}>
+      <button type="button" className="lightbox-close" aria-label="닫기" onClick={onClose}>×</button>
+      <img src={`${BASE}${image.src}`} alt={image.alt} onClick={e => e.stopPropagation()} style={{ cursor: "default" }} />
+    </div>
+  );
+}
+
 // 우측 패널은 실제 화면 이미지가 있는 개인 프로젝트에만. 회사 프로젝트는 텍스트로만
 function Panel({ proj, kind }) {
+  const [open, setOpen] = useState(false);
   if (kind !== "personal") return null;
   if (proj.image) {
     return (
-      <img
-        className="card-image no-print"
-        src={`${BASE}${proj.image.src}`}
-        alt={proj.image.alt}
-        width={proj.image.width}
-        height={proj.image.height}
-        loading="lazy"
-      />
+      <div className="no-print">
+        <button type="button" className="card-image-button" onClick={() => setOpen(true)} aria-label={`${proj.image.alt} 크게 보기`}>
+          <img
+            className="card-image"
+            src={`${BASE}${proj.image.src}`}
+            alt={proj.image.alt}
+            width={proj.image.width}
+            height={proj.image.height}
+            loading="lazy"
+          />
+        </button>
+        <span className="card-image-hint">클릭하면 크게 볼 수 있습니다</span>
+        {open && <Lightbox image={proj.image} onClose={() => setOpen(false)} />}
+      </div>
     );
   }
   return null;

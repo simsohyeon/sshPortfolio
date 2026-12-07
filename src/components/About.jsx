@@ -9,14 +9,18 @@ export default function About() {
           <p className="eyebrow">About</p>
           <h2 className="section-title">개발자 심소현</h2>
 
-          <p style={{
-            fontFamily: "var(--font-sans)",
-            fontSize: "1.02rem",
-            fontWeight: 400,
-            color: "var(--color-text-soft)",
-            lineHeight: 1.9,
-            marginTop: "22px",
-          }}>{resume.aboutShort}</p>
+          {/* 빈 줄(\n\n)로 문단 구분 */}
+          {resume.aboutShort.split(/\n\s*\n/).map((para, i) => (
+            <p key={i} style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: "1.02rem",
+              fontWeight: 400,
+              color: "var(--color-text-soft)",
+              lineHeight: 1.9,
+              marginTop: i === 0 ? "22px" : "14px",
+              maxWidth: "44em",
+            }}>{para}</p>
+          ))}
         </FadeIn>
       </div>
     </section>

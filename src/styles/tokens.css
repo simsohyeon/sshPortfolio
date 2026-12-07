@@ -262,6 +262,93 @@ img, svg {
   }
 }
 
+/* Hero 아래 작은 링크 줄 - 이메일(클릭 시 복사) · GitHub */
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 14px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+.hero-links a {
+  color: var(--color-text-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 3px;
+}
+.hero-links a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+
+/* 경력 타임라인: 프로젝트별 대표 성과 2개 */
+.exp-results {
+  margin: 8px 0 0;
+  padding-left: 1.1em;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+.exp-results li::marker { color: var(--color-accent); }
+.exp-results strong { font-weight: 600; color: var(--color-text-strong); }
+
+/* 개인 프로젝트 화면 이미지 - 클릭하면 원본 크기로 (Lightbox) */
+.card-image-button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  width: 100%;
+}
+.card-image-hint {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 18, 24, 0.86);
+  cursor: zoom-out;
+}
+.lightbox img {
+  max-width: min(96vw, 1600px);
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 22px;
+  line-height: 40px;
+  cursor: pointer;
+}
+.lightbox-close:hover { background: rgba(255, 255, 255, 0.28); }
+
 /* ---------- Hero: 텍스트 | 팩트 카드 ---------- */
 .hero-grid {
   display: grid;
@@ -305,7 +392,8 @@ img, svg {
 /* ---------- 라벨 | 본문 행 (Experience 행 · Skills · 이력) ---------- */
 .label-row {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
+  /* 라벨 열을 넓게: 아래 설명 줄("SQL 튜닝", "환경에서 작업")이 한두 단어씩 끊기지 않게 */
+  grid-template-columns: 340px minmax(0, 1fr);
   gap: 6px 28px;
   padding: 18px 0;
   border-top: 1px solid var(--color-border);
