@@ -1,7 +1,7 @@
 ﻿@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
 :root { font-family: Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; color: #20242c; background: #f1f2f4; font-synthesis: none; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-size: 10.5pt; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+body { font-size: 11pt; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus-visible, button:focus-visible { outline: 2px solid #425dd3; outline-offset: 4px; }
@@ -9,9 +9,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid #425dd3; outline-offs
 .rs-toolbar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 24px; font-size: 12px; color: #676c77; }
 .rs-toolbar button { border: 1px solid #d9dde4; border-radius: 5px; background: white; padding: 8px 14px; color: #20242c; font: inherit; cursor: pointer; }
 .rs-eyebrow { color: #385d87; font-size: 10pt; font-weight: 600; }
-.rs-contact { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-size: 9pt; color: #676c77; }
+.rs-contact { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-size: 9.5pt; color: #676c77; }
 /* 숫자에 tabular-nums 를 쓰지 않는다: 대체 글리프가 PDF 텍스트 추출에서 특수문자로 나올 수 있음 */
-.rs-period { color: #676c77; font-size: 9pt; white-space: nowrap; }
+.rs-period { color: #676c77; font-size: 9.5pt; white-space: nowrap; }
 .rs-nowrap { white-space: nowrap; }
 strong { font-weight: 700; color: #20242c; }
 
@@ -22,20 +22,20 @@ strong { font-weight: 700; color: #20242c; }
 
 /* ── 공통: 블록 제목 + 표 (1쪽과 2쪽~ 모두 이 구성) ── */
 .rs-block { margin-top: 14px; break-inside: avoid; }
-.rs-block-title { font-size: 10.5pt; font-weight: 700; padding-bottom: 3px; border-bottom: 1.5px solid #30363f; margin-bottom: 7px; letter-spacing: -.01em; }
-.rs-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 1.45; }
+.rs-block-title { font-size: 12pt; font-weight: 700; padding-bottom: 3px; border-bottom: 1.5px solid #30363f; margin-bottom: 7px; letter-spacing: -.01em; }
+.rs-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; line-height: 1.45; }
 .rs-table th { text-align: left; font-weight: 600; color: #444b57; background: #f4f6f9; padding: 4px 8px; border-bottom: 1px solid #d9dde4; }
 .rs-table td { padding: 5px 8px; border-bottom: 1px solid #eceef1; vertical-align: top; }
 .rs-table b { font-weight: 600; color: #20242c; }
-.rs-table small { display: block; color: #676c77; font-size: 8pt; }
+.rs-table small { display: block; color: #676c77; font-size: 8.6pt; }
 
 /* ── 1쪽: 표 중심 한 장 요약 ── */
-.rs-cover { font-size: 9pt; line-height: 1.5; }
+.rs-cover { font-size: 10pt; line-height: 1.5; }
 .rs-top { display: flex; gap: 20px; align-items: flex-start; }
 .rs-photo { width: 25mm; height: 35mm; object-fit: cover; border-radius: 4px; flex-shrink: 0; background: #eceef1; }
 .rs-top-text { min-width: 0; }
 .rs-top-text h1 { font-size: 24pt; line-height: 1.25; letter-spacing: -.04em; }
-.rs-top-text h1 span { display: block; margin: 2px 0 0; font-size: 11pt; font-weight: 500; letter-spacing: -.02em; color: #444b57; }
+.rs-top-text h1 span { display: block; margin: 2px 0 0; font-size: 12pt; font-weight: 500; letter-spacing: -.02em; color: #444b57; }
 .rs-top-text .rs-contact { margin-top: 10px; }
 /* 경력 표: 회사·기간·직급은 내용 너비만큼만 쓰고(줄바꿈 금지), 남는 폭은 모두 담당 열에 */
 .rs-table-career th:not(:last-child), .rs-table-career td:not(:last-child) { width: 1%; white-space: nowrap; }
@@ -47,28 +47,30 @@ strong { font-weight: 700; color: #20242c; }
 .rs-skill-line b { font-weight: 600; }
 .rs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .rs-plain { list-style: none; }
-.rs-plain li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid #eceef1; }
-.rs-plain b { font-weight: 500; }
-.rs-plain span { color: #676c77; font-size: 8pt; white-space: nowrap; }
-/* 1쪽 핵심 역량: 굵은 제목 한 줄 + 그 아래 근거·사례 참조 한 줄 */
+/* 항목: 이름 줄 + 그 아래 보조 줄 */
+.rs-plain li { padding: 4px 0; border-bottom: 1px solid #eceef1; }
+.rs-plain b { display: block; font-weight: 500; }
+.rs-plain span { display: block; color: #676c77; font-size: 8.8pt; }
+/* 1쪽 핵심 역량: 굵은 역량 제목 한 줄 + 그 아래 설명 한 줄 */
 .rs-strengths { list-style: none; }
-.rs-strengths li { padding: 3px 0; }
+.rs-strengths li { padding: 4px 0; }
 .rs-strengths li + li { border-top: 1px solid #eceef1; }
-.rs-strengths li b { display: block; color: #20242c; }
+.rs-strengths li b { display: block; font-size: 105%; color: #20242c; }
+.rs-strengths li span { color: #444b57; }
 
 /* ── 2쪽~: 프로젝트마다 한 쪽. 눈썹 줄 → 프로젝트명(블록 제목) → 개요 표 → 문제 해결 사례 표 ── */
-.rs-project { font-size: 9.5pt; line-height: 1.5; }
+.rs-project { font-size: 10.5pt; line-height: 1.5; }
 /* 같은 쪽에 이어 붙인 프로젝트(samePage) 사이 간격 */
 .rs-project + .rs-project { margin-top: 32px; }
-.rs-project-eyebrow { font-size: 9pt; margin-bottom: 4px; }
-.rs-project-title { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 13pt; letter-spacing: -.02em; }
+.rs-project-eyebrow { font-size: 9.5pt; margin-bottom: 4px; }
+.rs-project-title { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 15pt; letter-spacing: -.02em; }
 .rs-project-title .rs-period { font-weight: 500; }
 .rs-cases { margin-top: 18px; break-inside: auto; }
 /* 키-값 표: 왼쪽 라벨 열이 회색 th. 사례 표는 맨 위에 회색 제목 행 */
-.rs-kv { font-size: 9.5pt; line-height: 1.5; }
+.rs-kv { font-size: 10.5pt; line-height: 1.5; }
 .rs-kv th[scope="row"] { width: 84px; white-space: nowrap; vertical-align: top; border-bottom: 1px solid #e3e6eb; padding: 6px 10px; }
 .rs-kv td { padding: 6px 10px; color: #2b313b; }
-.rs-kv thead th { padding: 6px 10px; color: #20242c; font-weight: 700; font-size: 10pt; border-bottom: 1px solid #d9dde4; }
+.rs-kv thead th { padding: 6px 10px; color: #20242c; font-weight: 700; font-size: 11pt; border-bottom: 1px solid #d9dde4; }
 .rs-kv-case + .rs-kv-case { margin-top: 10px; }
 .rs-kv-case { break-inside: avoid; }
 .rs-case-no { display: inline-block; min-width: 20px; margin-right: 6px; color: #385d87; font-size: 90%; }
@@ -94,7 +96,7 @@ strong { font-weight: 700; color: #20242c; }
 @page { size: A4; margin: 12mm 14mm; }
 @media print {
   :root { background: white; }
-  body { font-size: 9.5pt; line-height: 1.5; }
+  body { font-size: 10pt; line-height: 1.5; }
   .no-print { display: none !important; }
   .rs-page { max-width: none; min-height: 0; margin: 0; padding: 0; }
   .rs-toolbar { padding-bottom: 4px; font-size: 9pt; }
@@ -104,38 +106,38 @@ strong { font-weight: 700; color: #20242c; }
   .rs-sheet:last-child { break-after: auto; }
   .rs-sheet-no { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; }
   .rs-block { margin-top: 7px; }
-  .rs-block-title { font-size: 10pt; margin-bottom: 4px; padding-bottom: 2px; }
-  .rs-table { font-size: 7.8pt; line-height: 1.35; }
+  .rs-block-title { font-size: 11.5pt; margin-bottom: 4px; padding-bottom: 2px; }
+  .rs-table { font-size: 9pt; line-height: 1.4; }
   .rs-table th { padding: 2px 6px; }
   .rs-table td { padding: 2px 6px; }
-  .rs-table small { font-size: 7.4pt; }
-  /* 1쪽: 한 장에 맞추되 2쪽~ 본문(9.2pt)과 비슷한 크기로 */
-  .rs-cover { font-size: 9.2pt; line-height: 1.5; }
-  .rs-cover .rs-block { margin-top: 14px; }
-  .rs-cover .rs-block-title { font-size: 10.5pt; margin-bottom: 6px; padding-bottom: 3px; }
-  .rs-cover .rs-table { font-size: 8.8pt; line-height: 1.45; }
-  .rs-cover .rs-table th, .rs-cover .rs-table td { padding: 4px 8px; }
-  .rs-cover .rs-table small { font-size: 8.2pt; }
-  .rs-strengths li { padding: 4px 0; }
+  .rs-table small { font-size: 8.2pt; }
+  /* 1쪽: 한 장에 맞추되 본문 10pt, 표 9.5pt, 블록 제목 12pt 위계 유지 */
+  .rs-cover { font-size: 10pt; line-height: 1.5; }
+  .rs-cover .rs-block { margin-top: 11px; }
+  .rs-cover .rs-block-title { font-size: 12pt; margin-bottom: 6px; padding-bottom: 3px; }
+  .rs-cover .rs-table { font-size: 9.5pt; line-height: 1.45; }
+  .rs-cover .rs-table th, .rs-cover .rs-table td { padding: 3px 8px; }
+  .rs-cover .rs-table small { font-size: 8.6pt; }
+  .rs-strengths li { padding: 3px 0; }
   .rs-photo { width: 22mm; height: 30mm; }
   .rs-top { gap: 16px; }
-  .rs-top-text h1 { font-size: 20pt; }
-  .rs-top-text h1 span { font-size: 10pt; }
-  .rs-top-text .rs-contact { margin-top: 6px; }
-  .rs-skill-line { padding: 1px 0; grid-template-columns: 112px minmax(0, 1fr); }
+  .rs-top-text h1 { font-size: 22pt; }
+  .rs-top-text h1 span { font-size: 11.5pt; }
+  .rs-top-text .rs-contact { margin-top: 6px; font-size: 9.5pt; }
+  .rs-skill-line { padding: 1px 0; grid-template-columns: 118px minmax(0, 1fr); }
   .rs-plain li { padding: 2px 0; }
-  .rs-plain span { font-size: 8.2pt; }
+  .rs-plain span { font-size: 8.8pt; }
   .rs-cols { gap: 20px; }
   /* 2쪽~ (쪽 나눔은 .rs-sheet 가 담당). 같은 쪽에 이어 붙인 프로젝트는 중간에서 끊기지 않게 */
-  .rs-project { font-size: 9.2pt; line-height: 1.5; }
+  .rs-project { font-size: 10pt; line-height: 1.5; }
   .rs-project + .rs-project { break-inside: avoid; margin-top: 26px; }
-  .rs-project-eyebrow { font-size: 8.4pt; margin-bottom: 2px; }
-  .rs-project-title { font-size: 12pt; margin-bottom: 6px; }
+  .rs-project-eyebrow { font-size: 9pt; margin-bottom: 2px; }
+  .rs-project-title { font-size: 15pt; margin-bottom: 6px; }
   .rs-cases { margin-top: 12px; }
-  .rs-kv { font-size: 9.2pt; line-height: 1.5; }
+  .rs-kv { font-size: 10pt; line-height: 1.5; }
   .rs-kv th[scope="row"] { width: 70px; padding: 5px 9px; }
   .rs-kv td { padding: 5px 9px; }
-  .rs-kv thead th { padding: 5px 9px; font-size: 9.6pt; }
+  .rs-kv thead th { padding: 5px 9px; font-size: 11pt; }
   .rs-kv-case + .rs-kv-case { margin-top: 9px; }
   .rs-lines li + li { margin-top: 3px; }
 }

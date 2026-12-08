@@ -8,10 +8,9 @@ export default function Footer() {
   ];
 
   return (
-    <footer style={{
+    <footer className="site-footer" style={{
       borderTop: "1px solid var(--color-border)",
       background: "var(--color-bg)",
-      padding: "32px 0",
     }}>
       <div className="container" style={{
         display: "flex",

@@ -7,62 +7,55 @@ const BASE = import.meta.env.BASE_URL;
 // 회사 경력만 담는 경력기술서. 1쪽은 표 중심 한 장 요약, 2쪽부터 프로젝트마다 한 쪽씩 같은 표 구성으로 문제·수행·성과 사례.
 // 포트폴리오 데이터(resume.js)는 그대로 쓰고, 경력기술서에만 필요한 문구는 이 파일에 둡니다.
 
-// 1쪽 핵심 역량 - "무엇을 잘하는 사람인지" 3줄. 본문 사례(2쪽~)의 확정 문구만 쓰고, **구절**은 굵게 표시.
+// 1쪽 핵심 역량 - 프로젝트 설명이 아니라 "무엇을 할 수 있는 사람인지" 역량 단위로 (이력서 전문가 검토 문구).
+// 수치·사례 근거는 2쪽~ 사례 표가 담당.
 const STRENGTHS = [
-  {
-    head: "설정 기반 제품의 데이터 모델·API·화면 설계·개발",
-    body: "자산관리 영역 풀스택 전담 - 고객사별 관리 항목·승인 방식을 코드 수정 없이 반영하고, **4개 고객사에 동일 소스 적용**",
-  },
-  {
-    head: "대량 처리 성능 최적화 및 동시성 제어",
-    body: "원장 2,000행 이관 **190.2초 → 41.5초**로 단축하고, 행 잠금·UNIQUE 인덱스로 중복 이관과 동시 갱신 유실 방지",
-  },
-  {
-    head: "권한·승인 정책을 서버 처리에 반영",
-    body: "조직·역할 기반 검색 권한과 자산 동기화의 자동·승인 반영 로직 구현 - 조회 범위와 원장 변경을 통제하고 변경 이력 기록",
-  },
+  { head: "설정 기반 제품 설계 및 풀스택 개발", body: "코드 수정 없이 고객사별 요구사항을 반영할 수 있는 확장형 제품 개발" },
+  { head: "대량 데이터 처리 및 성능 최적화", body: "처리 속도 개선과 동시성 제어를 통한 데이터 정합성 확보" },
+  { head: "권한 및 승인 정책 설계·구현", body: "조직·역할 기반 접근제어와 업무 정책을 반영한 서버 로직 개발" },
 ];
 
 // 1쪽 주요 기술 표기 순서 (resume.skills 의 카테고리명)
-const SKILL_ORDER = ["Backend", "Database", "Frontend·Desktop", "프로젝트 환경", "AI 개발 도구"];
+const SKILL_ORDER = ["Backend", "Database", "Frontend·Desktop", "프로젝트 환경"];
 
 // 프로젝트별 경력기술서 전용 문구.
+// printName 을 적으면 경력기술서에서만 그 이름을 쓴다 (없으면 웹 resume.js 의 name). 제품명은 웹·경력기술서 모두 Nova / Lucida 로 통일.
 // brief/roleShort/teamShort 는 1쪽 프로젝트 표(teamShort 는 "개발 N명" 꼴로 통일), overview/role/tech 는 상세 페이지.
 // 인쇄 시 프로젝트는 기본적으로 새 쪽(Sheet)에서 시작하고, samePage 가 true 면 앞 프로젝트에 이어서 같은 쪽에 놓는다.
 // 사례 분량이 바뀌면 PDF로 한 쪽을 넘기지 않는지 확인할 것.
 const PROJECT_DETAIL = {
   "next-product": {
-    brief: "관리자가 데이터 항목·화면을 설정으로 정의하는 노코드 ITSM·ITAM 플랫폼. 금융권 3곳·공공기관 1곳 운영 중",
+    brief: "노코드 기반 IT 서비스·자산관리 제품. 금융권 3곳·공공기관 1곳 납품·운영 중",
     roleShort: "자산관리 영역 풀스택 전담",
     teamShort: "개발 5명",
-    overview: "Polestar 10의 후속 노코드 IT 서비스·자산관리 플랫폼. 금융권 3곳과 공공기관 1곳 등 4곳에 납품되어 운영 중",
+    overview: "노코드 기반 IT 서비스·자산관리 제품. 금융권 3곳·공공기관 1곳에 납품되어 운영 중",
     role: [
-      "개발 5명 중 자산관리 영역 풀스택 전담: 데이터 구조 설계, Spring Boot API·외부 수집 연동·Vue 화면 개발",
-      "금감원 IT 검사 대응 자산 통합 동기화 설계·개발: 식별 키 우선순위 매칭 엔진, 자동·승인 반영 이원화, 변경 이력 기록",
-      "보안취약점 관리 기능 구현: 외부 보안 솔루션 API 연동, 취약점 우선순위·조치기한과 조치·예외·위험수용 상태 추적",
-      "엑셀 일괄등록·원장 이관 처리 성능·정합성 개선",
+      "자산관리 영역의 데이터 구조·API·화면 설계 및 개발 전담",
+      "외부 자산 동기화·보안취약점 관리 기능 개발",
+      "일괄등록·원장 이관 성능 및 정합성 개선",
     ],
     tech: "Java 21 · Spring Boot · JPA · Vue · TypeScript · PostgreSQL",
   },
   "polestar10": {
-    brief: "JSON 메타데이터로 화면을 구성하는 IT 서비스 요청·결재·자산 관리 통합 웹 제품. 금융권·공공기관 운영 중",
+    brief: "화면을 JSON 설정으로 구성하는 IT 서비스 요청·결재·자산관리 통합 웹 제품. 금융권·공공기관 운영 중",
     roleShort: "포털·공통 엔진·공통 컴포넌트",
     teamShort: "개발 5명",
-    overview: "JSON 메타데이터로 화면을 구성하는 업무 요청·결재와 자산 관리 통합 웹 제품. 금융권·공공기관 고객사에 적용되어 운영 중",
+    overview: "화면을 JSON 설정으로 구성하는 IT 서비스 요청·결재·자산관리 통합 웹 제품. 금융권·공공기관에서 운영 중",
     role: [
-      "포털·공통 엔진·공통 컴포넌트 담당 (개발 5명): 서비스 요청·자산·업무 지식·포털 영역의 동적 화면·공통 컴포넌트 개발",
-      "조직·역할 기반 데이터 권한, 통합검색, 결재 위임·채번 등 업무 공통 기능과 운영 설정 관리·화면 설정 버전 관리 개발",
+      "포털·공통 화면 엔진·공통 컴포넌트 개발",
+      "조직·역할 기반 데이터 권한·통합검색·결재 위임·채번 개발",
     ],
     tech: "Spring Boot · React · TypeScript · MongoDB",
   },
   "solution-build": {
-    brief: "고객사별 소스 수정·현장 패치로 요구를 반영하는 구축형 ITSM·ITAM 솔루션. 공공·민간 고객사 5곳",
+    brief: "공공·민간 고객사별 요구사항을 반영하는 구축형 IT 서비스·자산관리 솔루션. 고객사 5곳 구축",
     roleShort: "비즈니스 로직 개발 전담",
     teamShort: "개발 2~3명",
-    overview: "고객사별 요구를 소스 수정과 현장 패치로 반영하는 구축형 IT 서비스·자산관리 솔루션",
+    overview: "공공·민간 고객사별 요구사항을 반영하는 구축형 IT 서비스·자산관리 솔루션",
     role: [
-      "공공·민간 고객사 5곳 구축, 비즈니스 로직 개발 전담 (고객사당 2~3명 투입): Java/Spring 백엔드·Webix 화면 개발",
-      "Oracle/Tibero SQL 튜닝·조직별 대시보드 집계 쿼리 개발 및 현장 대응",
+      "고객사 5곳의 백엔드·화면 개발 및 구축 대응",
+      "SQL 튜닝·대시보드 집계 쿼리 개발",
+      "요구사항 협의·현장 패치·사용자 교육·운영 인계",
     ],
     tech: "Java · Spring · Quartz · Webix · Oracle · Tibero",
   },
@@ -71,14 +64,21 @@ const PROJECT_DETAIL = {
     roleShort: "외부 연동 배치·EMR 화면 개발",
     // teamShort 없음: "개발 3명"이라 적으면 EMR 전체를 3명이 만든 것으로 오해할 수 있음 (공통 파트 인원은 상세 페이지에)
     samePage: true, // 솔루션 구축 아래에 이어서. 사례가 1건이라 한 쪽을 따로 쓰면 절반이 빔
-    overview: "대형 종합병원의 차세대 의료정보시스템 구축. 외부 의료 데이터 연동 배치를 설계·구현하고 EMR 업무 화면을 개발",
+    overview: "강릉아산병원 차세대 의료정보시스템 구축 프로젝트",
     role: [
-      "공통 파트 3명 중 1명: 외부 의료 API 연동 배치 설계·구현 및 JSch 기반 파일 전송",
-      "C#/.NET 기반 EMR 업무 화면 및 Java/Spring 기반 백엔드 개발",
+      "외부 의료 데이터 연동 배치 및 파일 전송 개발",
+      "EMR 업무 화면·백엔드 개발",
     ],
     tech: "Java · Spring · Spring Batch · MyBatis · JSch · C# · .NET WinForms · ASP.NET",
   },
 };
+
+// 경력기술서용 사례: careerCases 의 `print` 로 덮어쓴 축약본. print: false 인 사례는 제외
+function printCases(projectId) {
+  return (careerCases[projectId] || [])
+    .filter(item => item.print !== false)
+    .map(item => ({ ...item, ...(item.print || {}) }));
+}
 
 // ── 기간 계산 ──────────────────────────────────────────
 function parseYM(text) {
@@ -111,12 +111,18 @@ function em(text) {
   return text.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
 }
 
-// "IT 서비스·자산관리 신제품 (Polestar 10 후속)" 처럼 끝에 괄호가 붙은 이름은 괄호 안에서 줄이 끊기지 않게
-// 괄호 묶음을 한 덩어리로 렌더 → 좁은 칸에서는 "신제품 / (Polestar 10 후속)" 으로 의미 단위로 나뉜다.
+// "강릉아산병원 차세대 의료정보시스템 (EMR)" 처럼 끝에 괄호가 붙은 이름은 괄호 안에서 줄이 끊기지 않게
+// 괄호 묶음을 한 덩어리로 렌더 → 좁은 칸에서는 "의료정보시스템 / (EMR)" 으로 의미 단위로 나뉜다.
 function projectName(name) {
   const m = name.match(/^(.*\S)\s+(\([^()]*\))$/);
   if (!m) return name;
   return <>{m[1]} <span className="rs-nowrap">{m[2]}</span></>;
+}
+
+// 경력기술서 표기 이름: 경력기술서용 이름(없으면 웹 이름)
+function printTitle(project) {
+  const d = PROJECT_DETAIL[project.id] || {};
+  return projectName(d.printName || project.name);
 }
 
 // 인쇄 한 쪽 단위. 쪽 번호는 아래에 "n / 전체" 로 표시 (브라우저 머리글·바닥글과 무관하게 항상 찍힘)
@@ -150,7 +156,7 @@ function Cover({ projects, totalMonths }) {
       <Block title="핵심 역량">
         <ul className="rs-strengths">
           {STRENGTHS.map(s => (
-            <li key={s.head}><b>{s.head}</b>{em(s.body)}</li>
+            <li key={s.head}><b>{s.head}</b><span>· {s.body}</span></li>
           ))}
         </ul>
       </Block>
@@ -186,7 +192,7 @@ function Cover({ projects, totalMonths }) {
               const d = PROJECT_DETAIL[p.id];
               return (
                 <tr key={p.id}>
-                  <td><b>{projectName(p.name)}</b><small>{p.org} · {p.period}</small></td>
+                  <td><b>{printTitle(p)}</b><small>{p.org} · {p.period}</small></td>
                   <td>{d.brief}</td>
                   <td>{d.roleShort}{d.teamShort && <small>{d.teamShort}</small>}</td>
                 </tr>
@@ -196,6 +202,7 @@ function Cover({ projects, totalMonths }) {
         </table>
       </Block>
 
+      {/* 하단 두 칸: 항목마다 이름 줄 + 보조 줄(기관·날짜)을 위아래로 쌓아 양쪽 높이를 맞춘다 (한 줄에 나란히 두면 학력 줄이 꺾임) */}
       <div className="rs-cols">
         <Block title="자격증">
           <ul className="rs-plain">
@@ -249,11 +256,11 @@ function CaseTable({ item, index }) {
 function ProjectPage({ project, company }) {
   const detail = PROJECT_DETAIL[project.id];
   if (!detail) return null; // 경력기술서에 정리하지 않은 프로젝트는 건너뜀 (id 가 바뀌어도 페이지 전체가 깨지지 않게)
-  const cases = careerCases[project.id] || [];
+  const cases = printCases(project.id);
   return (
     <article className="rs-project">
       <p className="rs-eyebrow rs-project-eyebrow">경력 상세 · {project.org}{company && ` · ${company.position}`}</p>
-      <h2 className="rs-block-title rs-project-title"><span>{projectName(project.name)}</span><span className="rs-period">{project.period}</span></h2>
+      <h2 className="rs-block-title rs-project-title"><span>{printTitle(project)}</span><span className="rs-period">{project.period}</span></h2>
       <table className="rs-table rs-kv rs-kv-project">
         <tbody>
           <tr><th scope="row">소개</th><td>{detail.overview}</td></tr>
