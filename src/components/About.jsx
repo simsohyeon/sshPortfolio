@@ -18,9 +18,10 @@ export default function About() {
               color: "var(--color-text-soft)",
               lineHeight: 1.9,
               marginTop: i === 0 ? "22px" : "14px",
-              maxWidth: "44em",
+              textWrap: "pretty",
             }}>{para}</p>
           ))}
+
         </FadeIn>
       </div>
     </section>

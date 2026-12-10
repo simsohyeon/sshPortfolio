@@ -89,7 +89,7 @@ export default function ProjectCard({ proj, kind = "company" }) {
   const bullets = kind === "company"
     ? (proj.highlights || []).slice(0, proj.visibleHighlights ?? VISIBLE_HIGHLIGHTS)
     : (proj.contributions || []);
-  const bulletLabel = kind === "company" ? "핵심 성과" : "담당 역할";
+  const bulletLabel = kind === "company" ? "핵심 성과" : "직접 구현한 것";
 
   return (
     <article className="card" id={proj.id ? `proj-${proj.id}` : undefined} style={{ scrollMarginTop: "80px" }}>
@@ -116,17 +116,23 @@ export default function ProjectCard({ proj, kind = "company" }) {
             }}>{meta}</p>
           )}
 
-          <div style={{ display: "flex", gap: "5px", flexWrap: "wrap", marginTop: "12px" }}>
-            {proj.stack.map((s, i) => <span key={i} className="tag">{s}</span>)}
-          </div>
-
-          {proj.summary && (
+          {proj.summary && !proj.why && (
             <p style={{
               fontFamily: "var(--font-sans)", fontSize: "0.9rem", fontWeight: 400,
               color: "var(--color-text-soft)", margin: "12px 0 0", lineHeight: 1.7,
             }}>{proj.summary}</p>
           )}
 
+          {/* 개인 프로젝트: 만든 이유 → 내린 선택·바꾼 점. 본인 확인된 내용이 있을 때만 표시 (resume.js 의 why / choice) */}
+          {[["만든 이유", proj.why], ["선택과 바꾼 점", proj.choice]].filter(([, text]) => text).map(([label, text]) => (
+            <div key={label} style={{ marginTop: "14px" }}>
+              <span style={{ fontFamily: "var(--font-sans)", fontSize: "0.8rem", fontWeight: 600, color: "var(--color-accent)" }}>{label}</span>
+              <p style={{
+                fontFamily: "var(--font-sans)", fontSize: "0.92rem", color: "var(--color-text)",
+                margin: "4px 0 0", lineHeight: 1.75, textWrap: "pretty",
+              }}>{text}</p>
+            </div>
+          ))}
 
           {proj.clients?.length > 0 && (
             <div style={{
@@ -149,6 +155,11 @@ export default function ProjectCard({ proj, kind = "company" }) {
               <Bullets items={bullets} marginTop="8px" />
             </div>
           )}
+
+          {/* 기술 태그는 보조 정보라 본문 아래에 */}
+          <div style={{ display: "flex", gap: "5px", flexWrap: "wrap", marginTop: "14px" }}>
+            {proj.stack.map((s, i) => <span key={i} className="tag">{s}</span>)}
+          </div>
 
           {links.length > 0 && (
             <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "14px" }}>

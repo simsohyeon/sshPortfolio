@@ -1,5 +1,5 @@
 import { useState } from "react";
-import resume from "../data/resume";
+import resume, { careerLength } from "../data/resume";
 
 export default function Hero() {
   const emailUrl = `mailto:${resume.contact.email}?subject=${encodeURIComponent("채용 문의")}`;
@@ -12,11 +12,9 @@ export default function Hero() {
       setTimeout(() => setCopied(false), 2000);
     }).catch(() => {});
   };
-  const current = resume.career[0];
-  const currentLine = [current.company, current.position, current.period].filter(Boolean).join(" · ");
   // 주 버튼: 실무 경력 섹션으로 스크롤 (해시 이동 대신 부드럽게)
-  const goExperience = e => {
-    const el = document.getElementById("experience");
+  const goProjects = e => {
+    const el = document.getElementById("projects");
     if (el) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
   };
 
@@ -40,9 +38,24 @@ export default function Hero() {
             margin: "10px 0 0",
           }}>
             {resume.name},{" "}
-            <span style={{ color: "var(--color-accent)" }}>{resume.title}</span>
+            <span style={{ color: "var(--color-accent)", whiteSpace: "pre-line" }}>{resume.heroTitle || resume.title}</span>
           </h1>
 
+
+          {/* 직무·경력 / 주력 기술 - 본문보다 선명하게 */}
+          {resume.heroMeta && (
+            <p style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: "1rem",
+              fontWeight: 600,
+              color: "var(--color-text-strong)",
+              marginTop: "14px",
+              lineHeight: 1.7,
+              whiteSpace: "pre-line",
+            }}>
+              {[resume.heroMeta[0] + " · 경력 " + careerLength(), ...resume.heroMeta.slice(1)].join("\n")}
+            </p>
+          )}
 
           {/* 무엇을 잘하는 개발자인지 - 두 문장 */}
           <p style={{
@@ -52,26 +65,15 @@ export default function Hero() {
             color: "var(--color-text-soft)",
             marginTop: "16px",
             lineHeight: 1.75,
-            maxWidth: "34em",
+            textWrap: "pretty",
           }}>
             {resume.heroIntro}
           </p>
 
-          <p style={{
-            fontFamily: "var(--font-sans)",
-            fontSize: "0.86rem",
-            fontWeight: 500,
-            color: "var(--color-muted)",
-            marginTop: "12px",
-            lineHeight: 1.6,
-          }}>
-            {currentLine}
-          </p>
-
-          {/* 주 버튼은 실무 프로젝트, 보조는 경력기술서. 연락처·GitHub 는 아래 작은 링크로 */}
+          {/* 주 버튼은 개인 프로젝트(화면 순서상 About 다음), 보조는 경력기술서. 연락처·GitHub 는 아래 작은 링크로 */}
           <div className="cta-group" style={{ marginTop: "26px" }}>
-            <a href="#experience" onClick={goExperience} className="btn btn-primary">
-              실무 프로젝트 보기
+            <a href="#projects" onClick={goProjects} className="btn btn-primary">
+              프로젝트 보기
             </a>
             <a href={`${import.meta.env.BASE_URL}resume.html`} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
               경력기술서 ↗

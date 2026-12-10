@@ -10,8 +10,8 @@ import Footer from "./components/Footer";
 import AskMe from "./components/AskMe";
 import "./styles/askme.css";
 
-// 화면 순서: 첫 화면 → 소개 → 실무 경력 → 개인 프로젝트 → 기술 → 학력·자격 (경력직 지원이라 실무 성과를 먼저)
-const SECTION_IDS = ["about", "experience", "projects", "skills", "resume"];
+// 화면 순서: 첫 화면 → 소개 → 개인 프로젝트 → 짧은 실무 경험 → 기술 → 학력·자격 (실무 상세는 경력기술서 담당, 2026-12-10 본인 결정)
+const SECTION_IDS = ["about", "projects", "experience", "skills", "resume"];
 
 export default function App() {
   const [activeNav, setActiveNav] = useState("");
@@ -49,8 +49,8 @@ export default function App() {
       <Nav active={activeNav} />
       <Hero />
       <About />
-      <Experience />
       <PersonalProjects />
+      <Experience />
       <Skills />
       <ResumeInfo />
       <Footer />

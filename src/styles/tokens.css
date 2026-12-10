@@ -296,6 +296,13 @@ img, svg {
 .exp-results li::marker { color: var(--color-accent); }
 .exp-results strong { font-weight: 600; color: var(--color-text-strong); }
 
+/* 경력 연표 */
+.career-timeline { list-style: none; padding: 0; }
+.career-timeline li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-border); }
+.career-timeline strong { font-size: 0.92rem; font-weight: 600; color: var(--color-text-strong); margin-right: 10px; }
+.career-timeline span { font-size: 0.86rem; color: var(--color-text-soft); }
+.career-timeline time { font-family: var(--font-mono); font-size: 0.74rem; color: var(--color-muted); white-space: nowrap; }
+
 /* 개인 프로젝트 화면 이미지 - 클릭하면 원본 크기로 (Lightbox) */
 .card-image-button {
   display: block;
@@ -670,5 +677,6 @@ img, svg {
   /* Eyebrow 라벨 살짝 작게 */
   .eyebrow {
     font-size: 8.5pt !important;
+    break-after: avoid; /* 섹션 라벨만 앞 쪽 끝에 남지 않게 */
   }
 }
