@@ -677,6 +677,14 @@ img, svg {
   /* Eyebrow 라벨 살짝 작게 */
   .eyebrow {
     font-size: 8.5pt !important;
-    break-after: avoid; /* 섹션 라벨만 앞 쪽 끝에 남지 않게 */
+  }
+  /* 섹션 영문 라벨은 인쇄에서 숨김 - 쪽 끝에 라벨만 홀로 남는 문제 방지 (제목은 h2 가 담당) */
+  section:not(#hero) .eyebrow {
+    display: none !important;
+  }
+  /* 개인 프로젝트 화면 이미지는 인쇄에서도 표시 - 글 오른쪽에 작게 두어 쪽수가 늘지 않게 */
+  .project-grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) !important;
+    gap: 12pt !important;
   }
 }

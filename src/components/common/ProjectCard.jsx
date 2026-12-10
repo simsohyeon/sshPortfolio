@@ -61,7 +61,7 @@ function Panel({ proj, kind }) {
   if (kind !== "personal") return null;
   if (proj.image) {
     return (
-      <div className="no-print">
+      <div>
         <button type="button" className="card-image-button" onClick={() => setOpen(true)} aria-label={`${proj.image.alt} 크게 보기`}>
           <img
             className="card-image"
@@ -72,7 +72,7 @@ function Panel({ proj, kind }) {
             loading="lazy"
           />
         </button>
-        <span className="card-image-hint">클릭하면 크게 볼 수 있습니다</span>
+        <span className="card-image-hint no-print">클릭하면 크게 볼 수 있습니다</span>
         {open && <Lightbox image={proj.image} onClose={() => setOpen(false)} />}
       </div>
     );
